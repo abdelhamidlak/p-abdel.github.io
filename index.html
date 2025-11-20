@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdelhamid Lakouitaa – Portfolio Mécatronique</title>
+
+    <!-- SEO & Social Meta -->
+    <meta name="description" content="Portfolio d'Abdelhamid Lakouitaa, élève ingénieur en mécatronique, avec projets en CAO, automatisme, IoT et plus.">
+    <meta property="og:title" content="Abdelhamid Lakouitaa – Portfolio Mécatronique">
+    <meta property="og:description" content="Découvrez mes projets et compétences en mécatronique, systèmes embarqués et automatisation.">
+    <meta property="og:image" content="https://imgur.com/5zujgcD.png">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="https://imgur.com/5zujgcD.png" type="image/png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Font (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- AOS Animation (optional) -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 800px;
+            animation: fadeIn 0.3s;
+        }
+        .close-btn {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .close-btn:hover,
+        .close-btn:focus {
+            color: #000;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes fadeOut {
+            from { opacity: 1; transform: scale(1); }
+            to { opacity: 0; transform: scale(0.95); }
+        }
+        .fade-out {
+            animation: fadeOut 0.3s forwards;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#home" class="text-2xl font-bold text-indigo-600">
+                Abdelhamid Lakouitaa
+            </a>
+
+            <ul class="hidden md:flex space-x-6">
+                <li><a href="#home" class="font-medium text-gray-700 hover:text-indigo-600 transition duration-300">Accueil</a></li>
+                <li><a href="#about" class="font-medium text-gray-700 hover:text-indigo-600 transition duration-300">À Propos</a></li>
+                <li><a href="#education" class="font-medium text-gray-700 hover:text-indigo-600 transition duration-300">Formation</a></li>
+                <li><a href="#skills" class="font-medium text-gray-700 hover:text-indigo-600 transition duration-300">Compétences</a></li>
+                <li><a href="#projects" class="font-medium text-gray-700 hover:text-indigo-600 transition duration-300">Projets</a></li>
+                <li><a href="#contact" class="font-medium text-gray-700 hover:text-indigo-600 transition duration-300">Contact</a></li>
+            </ul>
+
+            <button id="mobile-menu-btn" class="md:hidden p-2 rounded-md text-gray-700 hover:bg-gray-100 focus:outline-none" aria-label="Toggle menu">
+                <svg id="menu-open-icon" class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                </svg>
+                <svg id="menu-close-icon" class="w-6 h-6 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </nav>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-md absolute top-full left-0 w-full">
+            <ul class="flex flex-col space-y-2 p-4">
+                <li><a href="#home" class="mobile-nav-link block w-full py-2 px-4 rounded-md text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 transition duration-300">Accueil</a></li>
+                <li><a href="#about" class="mobile-nav-link block w-full py-2 px-4 rounded-md text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 transition duration-300">À Propos</a></li>
+                <li><a href="#education" class="mobile-nav-link block w-full py-2 px-4 rounded-md text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 transition duration-300">Formation</a></li>
+                <li><a href="#skills" class="mobile-nav-link block w-full py-2 px-4 rounded-md text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 transition duration-300">Compétences</a></li>
+                <li><a href="#projects" class="mobile-nav-link block w-full py-2 px-4 rounded-md text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 transition duration-300">Projets</a></li>
+                <li><a href="#contact" class="mobile-nav-link block w-full py-2 px-4 rounded-md text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 transition duration-300">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-12">
+
+        <!-- Hero Section -->
+        <section id="home" class="min-h-[calc(100vh-80px)] flex items-center py-20" data-aos="fade-up">
+            <div class="max-w-3xl text-center md:text-left">
+                <h1 class="text-5xl md:text-7xl font-bold text-gray-900 leading-tight mb-4">
+                    Bonjour, je suis <span class="text-indigo-600">Abdelhamid Lakouitaa</span>
+                </h1>
+                <p class="text-2xl md:text-3xl font-medium text-gray-600 mb-8">
+                    Élève Ingénieur en Mécatronique
+                </p>
+                <p class="text-lg text-gray-700 mb-12 max-w-xl mx-auto md:mx-0">
+                    Passionné par la conception, l’automatisation et l’innovation technologique. Actuellement à la recherche d’un stage de fin d’études (PFE) pour contribuer à des projets concrets et à forte valeur ajoutée.
+                </p>
+                <a href="#projects" class="inline-block bg-indigo-600 text-white font-semibold py-3 px-8 rounded-lg shadow-md hover:bg-indigo-700 transition-transform duration-300 hover:-translate-y-1">
+                    Voir Mes Projets
+                </a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-20" data-aos="fade-up">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-900">À Propos de Moi</h2>
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="w-full md:w-1/3">
+                    <img loading="lazy"
+                         src="https://imgur.com/5zujgcD.png"
+                         alt="Portrait professionnel d'Abdelhamid Lakouitaa"
+                         class="rounded-lg shadow-xl w-full max-w-sm mx-auto object-cover aspect-square"
+                         onerror="this.src='https://placehold.co/400x400/e0e7ff/4338ca?text=Image+Non+Disponible'; this.onerror=null;">
+                </div>
+                <div class="w-full md:w-2/3 text-lg text-gray-700 space-y-6">
+                    <p>
+                        Je suis un ingénieur en mécatronique en dernière année à l’ENSA Tétouan, passionné par l’intersection de la mécanique, de l’électronique et de l’informatique.
+                    </p>
+                    <p>
+                        Je suis prêt à mettre en pratique mon expertise en conception 3D (SolidWorks, CATIA V5), en programmation de systèmes embarqués (Arduino, ESP32) et en contrôle industriel (STEP 7, MATLAB) pour résoudre des problèmes complexes.
+                    </p>
+                    <p>
+                        Mon objectif est de contribuer à des projets innovants, de la conception initiale au prototypage et à l’automatisation. Vous trouverez ci‑dessous un aperçu plus détaillé de mes compétences techniques.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education" class="py-20 bg-gray-100 rounded-xl" data-aos="fade-up">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-900">Parcours Académique</h2>
+            <div class="max-w-4xl mx-auto space-y-10">
+                <div class="flex flex-col md:flex-row bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition duration-300">
+                    <div class="md:w-1/4 mb-4 md:mb-0">
+                        <p class="text-sm font-semibold text-indigo-600">Octobre 2023 – Aujourd’hui</p>
+                    </div>
+                    <div class="md:w-3/4 md:pl-6 border-l-2 border-indigo-200 md:border-l-4">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-1 pl-3">Élève Ingénieur en Mécatronique (5ème Année)</h3>
+                        <p class="text-lg text-gray-700 mb-2 pl-3">École Nationale des Sciences Appliquées (ENSA) – Tétouan</p>
+                        <p class="text-gray-600 italic text-sm pl-3">Formation spécialisée couvrant l’Automatisme, la Conception Mécanique Assistée par Ordinateur (CMAO), les Systèmes Embarqués et la Robotique.</p>
+                    </div>
+                </div>
+                <div class="flex flex-col md:flex-row bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition duration-300">
+                    <div class="md:w-1/4 mb-4 md:mb-0">
+                        <p class="text-sm font-semibold text-indigo-600">Septembre 2022 – Juin 2023</p>
+                    </div>
+                    <div class="md:w-3/4 md:pl-6 border-l-2 border-indigo-200 md:border-l-4">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-1 pl-3">Classes Préparatoires aux Grandes Écoles (CPGE)</h3>
+                        <p class="text-lg text-gray-700 mb-2 pl-3">Réussi le cycle des deux années préparatoires</p>
+                        <p class="text-gray-600 italic text-sm pl-3">Formation intensive en mathématiques, physique, sciences de l’ingénieur, préparant aux concours d’entrée aux écoles d’ingénieurs.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-20 bg-gray-50 rounded-xl" data-aos="fade-up">
+            <h2 class="text-4xl font-bold text-center mb-16 text-gray-900">Compétences Techniques</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-indigo-600 mb-4">Conception & Modélisation</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li>- SolidWorks, CATIA V5</li>
+                        <li>- Conception Mécanique</li>
+                        <li>- Mise en plan & Tolérancement</li>
+                        <li>- Impression 3D</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-indigo-600 mb-4">Automatisme & Contrôle</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li>- STEP 7 (Siemens)</li>
+                        <li>- MATLAB / Simulink</li>
+                        <li>- Fluidsim</li>
+                        <li>- Automatique & Systèmes Asservis</li>
+                        <li>- Lecture de schémas électriques</li>
+                    </ul>
+                </div>
+                <div class="bg-white p‑6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-indigo-600 mb-4">Systèmes Embarqués & Programmation</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li>- Python, Java</li>
+                        <li>- Arduino IDE / ESP32</li>
+                        <li>- Isis Proteus 8</li>
+                        <li>- Xilinx Vivaldo, VHDL</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-indigo-600 mb-4">Simulation & Analyse</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li>- SolidWorks Simulation</li>
+                        <li>- Proteus</li>
+                        <li>- Dimensionnement mécanique</li>
+                        <li>- Analyse des efforts</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-20" data-aos="fade-up">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-900">Mes Projets</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Project Card 1: Stage PFA -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden flex flex-col transform hover:scale-[1.02] transition-transform duration-300 cursor-pointer"
+                     onclick="openProjectModal('pfa')">
+                    <img loading="lazy"
+                         src="https://i.imgur.com/uU3nKlz.png"
+                         alt="Illustration d'une machine industrielle et de plans techniques"
+                         class="w-full h-48 object-cover"
+                         onerror="this.src='https://placehold.co/600x400/4f46e5/ffffff?text=Image+Non+Disponible'; this.onerror=null;">
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-2xl font-semibold mb-2 text-gray-900">Stage PFA – Optimisation des Machines Industrielles</h3>
+                        <p class="text-gray-700 mb-4 flex-grow">
+                            Mission stratégique d'amélioration de la performance et de la fiabilité des machines BTA et EA chez Inova Services / TI Automotive. Utilisation de la CMAO (SolidWorks) et des analyses de résistance pour la validation des pièces.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-indigo-100 text-indigo-700 text-xs font-medium py-1 px-3 rounded-full">SolidWorks</span>
+                            <span class="bg-indigo-100 text-indigo-700 text-xs font-medium py-1 px-3 rounded-full">Analyse des efforts</span>
+                            <span class="bg-indigo-100 text-indigo-700 text-xs font-medium py-1 px-3 rounded-full">Maintenance Prédictive</span>
+                        </div>
+                        <div class="mt-auto flex space-x-4">
+                            <span class="font-medium text-indigo-600 hover:text-indigo-500 transition duration-300">Analyse Détaillée (Cliquez)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 2: Maison Intelligente (ESP32) -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden flex flex-col transform hover:scale-[1.02] transition-transform duration-300 cursor-pointer"
+                     onclick="openProjectModal('domotique')">
+                    <img loading="lazy"
+                         src="https://i.imgur.com/ZSCdJjA.png"
+                         alt="Screenshot of Projet Domotique"
+                         class="w-full h-48 object-cover"
+                         onerror="this.src='https://placehold.co/600x400/10b981/ffffff?text=Image+Error'; this.onerror=null;">
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-2xl font-semibold mb-2 text-gray-900">Maison Intelligente (ESP32)</h3>
+                        <p class="text-gray-700 mb-4 flex-grow">
+                            Conception d’un système domotique intégrant des capteurs (RFID, flamme, température, pluie, ultrason), piloté par un ESP32 avec une plateforme IoT de contrôle à distance.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-teal-100 text-teal-700 text-xs font-medium py-1 px-3 rounded-full">ESP32</span>
+                            <span class="bg-teal-100 text-teal-700 text-xs font-medium py-1 px-3 rounded-full">IoT</span>
+                            <span class="bg-teal-100 text-teal-700 text-xs font-medium py-1 px-3 rounded-full">Capteurs</span>
+                            <span class="bg-teal-100 text-teal-700 text-xs font-medium py-1 px-3 rounded-full">Arduino IDE</span>
+                        </div>
+                        <div class="mt-auto flex space-x-4">
+                            <span class="font-medium text-indigo-600 hover:text-indigo-500 transition duration-300">En Savoir Plus (Cliquez)</span>
+                        </div>
+                    </div>
+                </div>
+
+              
+                <!-- Project Card 3: Vehicle Electrical System -->
+<div class="bg-white rounded-xl shadow-lg overflow-hidden flex flex-col transform hover:scale-[1.02] transition-transform duration-300 cursor-pointer"
+     onclick="openProjectModal('boiteVitesse')">
+    <img loading="lazy"
+         src="https://imgur.com/23SXn1R.png"
+         alt="Simulink simulation of vehicle electrical system"
+         class="w-full h-48 object-cover"
+         onerror="this.src='https://placehold.co/600x400/000000/FFFFFF?text=Image+Unavailable'; this.onerror=null;">
+    <div class="p-6 flex flex-col flex-grow">
+        <h3 class="text-2xl font-semibold mb-2 text-gray-900">Vehicle Electrical System Simulation using MATLAB/Simulink</h3>
+        <p class="text-gray-700 mb-4 flex-grow">
+            A complete simulation of a thermal vehicle’s electrical system built in MATLAB/Simulink. It includes alternator AC generation, rectification, battery charging, load supply, and fault detection—following the automotive V-cycle method.
+        </p>
+        <div class="flex flex-wrap gap-2 mb-4">
+            <span class="bg-indigo-100 text-indigo-700 text-xs font-medium py-1 px-3 rounded-full">MATLAB</span>
+            <span class="bg-indigo-100 text-indigo-700 text-xs font-medium py-1 px-3 rounded-full">Simulink</span>
+            <span class="bg-indigo-100 text-indigo-700 text-xs font-medium py-1 px-3 rounded-full">V-cycle</span>
+        </div>
+        <div class="mt-auto flex space-x-4">
+            <span class="font-medium text-indigo-600 hover:text-indigo-500 transition duration-300">View Details (Click)</span>
+        </div>
+    </div>
+</div>
+
+
+                <!-- Project Card 4: Automatisation Machine à Laver -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden flex flex-col transform hover:scale-[1.02] transition-transform duration-300 cursor-pointer"
+                     onclick="openProjectModal('laveLinge')">
+                    <img loading="lazy"
+                         src="https://cdn.prod.website-files.com/65f854814fd223fc3678ea53/65f854814fd223fc3678eea2_64ecb599d6da56aa3577f67c_Motor-Starter-PLC-Program.png"
+                         alt="Screenshot of Projet Automation"
+                         class="w-full h-48 object-cover"
+                         onerror="this.src='https://placehold.co/600x400/f59e0b/ffffff?text=Image+Error'; this.onerror=null;">
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-2xl font-semibold mb-2 text-gray-900">Automatisation Machine à Laver</h3>
+                        <p class="text-gray-700 mb-4 flex-grow">
+                            Programmation et simulation du fonctionnement d’une machine à laver sur STEP 7, avec l’utilisation d’un automate Siemens pour la gestion des cycles et capteurs.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-amber-100 text-amber-700 text-xs font-medium py-1 px-3 rounded-full">STEP 7</span>
+                            <span class="bg-amber-100 text-amber-700 text-xs font-medium py-1 px-3 rounded-full">Automate Siemens</span>
+                            <span class="bg-amber-100 text-amber-700 text-xs font-medium py-1 px-3 rounded-full">Automatisation</span>
+                        </div>
+                        <div class="mt-auto flex space-x-4">
+                            <span class="font-medium text-indigo-600 hover:text-indigo-500 transition duration-300">En Savoir Plus (Cliquez)</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20" data-aos="fade-up">
+            <div class="max-w-2xl mx-auto text-center">
+                <h2 class="text-4xl font-bold text-gray-900 mb-6">Contactez‑moi</h2>
+                <p class="text-lg text-gray-700 mb-8">
+                    Je suis actuellement à la recherche d’opportunités de stage. N’hésitez pas à me contacter par e‑mail ou via LinkedIn.
+                </p>
+
+                <div class="flex flex-col sm:flex-row justify-center gap-4 mb-8">
+                    <a href="mailto:lakouitaaabdel@gmail.com" class="inline-block bg-indigo-600 text-white font-semibold py-3 px-6 rounded-lg shadow-md hover:bg-indigo-700 transition-transform duration-300 hover:-translate-y-0.5">
+                        Envoyer un E‑mail
+                    </a>
+                    <a href="https://www.linkedin.com/in/abdelhamid-lakouitaa-605868297/" target="_blank" rel="noopener noreferrer"
+                       class="inline-block bg-gray-200 text-gray-800 font-semibold py-3 px-6 rounded-lg shadow-md hover:bg-gray-300 transition-transform duration-300 hover:-translate-y-0.5">
+                        LinkedIn
+                    </a>
+                    <a href="https://drive.google.com/file/d/1KRMr5cNqeKGI1vLNQHjLoklzO1tOZnOD/view?usp=drive_link" target="_blank" 
+                       class="inline-block bg-green-600 text-white font-semibold py-3 px-6 rounded-lg shadow-md hover:bg-green-700 transition-transform duration-300 hover:-translate-y-0.5">
+                       Mon CV
+                    </a>
+                </div>
+
+                <div class="text-gray-600">
+                    <p class="mb-2"><strong>Téléphone :</strong> 070 20 29 680</p>
+                    <p class="mb-2"><strong>LinkedIn :</strong> <a href="https://www.linkedin.com/in/abdelhamid-lakouitaa-605868297/" target="_blank" class="text-indigo-600 hover:underline">Abdelhamid Lakouitaa | LinkedIn</a></p>
+                    <p><strong>Localisation :</strong> Bel Ksiri, Maroc</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Project Detail Modal -->
+    <div id="project-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-details">
+        <div class="modal-content">
+            <span class="close-btn" aria-label="Fermer la fenêtre">&times;</span>
+            <div id="modal-details" class="space-y-6">
+                <!-- Content will be injected here by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-400 py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2025 Abdelhamid Lakouitaa. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const openIcon = document.getElementById('menu-open-icon');
+            const closeIcon = document.getElementById('menu-close-icon');
+            const navLinks = document.querySelectorAll('.mobile-nav-link');
+
+            if (menuBtn && mobileMenu && openIcon && closeIcon) {
+                menuBtn.addEventListener('click', () => {
+                    const isOpen = mobileMenu.classList.toggle('hidden');
+                    openIcon.classList.toggle('hidden', !isOpen);
+                    closeIcon.classList.toggle('hidden', isOpen);
+                });
+
+                navLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobile-menu.classList.add('hidden');
+                        openIcon.classList.remove('hidden');
+                        closeIcon.classList.add('hidden');
+                    });
+                });
+            } else {
+                console.error("Mobile menu elements not found.");
+            }
+
+            const projectsData = {
+                pfa: {
+                    title: "Stage PFA – Optimisation de la Performance et Fiabilité des Machines (Inova Services / TI Automotive)",
+                    period: "Stage PFA | 1er juillet – 31 Août 2025 (2 mois)",
+                    context: "Projet de fin d’année (PFA) réalisé chez Inova Services / TI Automotive (Génie Mécatronique). Objectif : amélioration de la performance et de la fiabilité des machines industrielles BTA et EA.",
+                    description: `
+                        <p>Ce projet de fin d’année a été l’occasion d’appliquer mes connaissances en mécatronique sur des équipements industriels réels (machines BTA et EA).</p>
+                        <ul class="list-disc list-inside space-y-2 pl-4">
+                            <li>Amélioration de la performance et de la fiabilité : Analyse des causes de dysfonctionnement et proposition de modifications pour optimiser le temps de fonctionnement (uptime) et réduire les pannes récurrentes.</li>
+                            <li>Documentation et modélisation 3D : Réalisation de la documentation technique complète et indispensable à la maintenance. Cela inclut la modélisation 3D des machines sur SolidWorks, et l’élaboration des plans et des nomenclatures précis des pièces.</li>
+                            <li>Impact opérationnel : La mise en place de ces outils a permis une meilleure traçabilité technique des composants et une optimisation de la maintenance, réduisant significativement les temps d’arrêt et facilitant les interventions futures des techniciens.</li>
+                        </ul>
+                    `,
+                    technologies: ["SolidWorks", "Analyse des efforts", "Conception Mécanique", "Mise en plan", "Maintenance Industrielle"],
+                    images: [
+                        
+                        
+                        { type: 'image', src: "https://imgur.com/2UvRKzj", caption: "Dessin technique de la BTA" },
+                        { type: 'image', src: "https://imgur.com/uU3nKlz", caption: "Modélisation 3D de la BTA" },
+						
+                      
+                        
+                    ],
+                    objectives: [
+                        "Optimiser la performance et la fiabilité des machines BTA et EA.",
+                        "Réaliser la documentation technique et la modélisation 3D sur SolidWorks.",
+                        "Améliorer la traçabilité technique pour l’optimisation de la maintenance.",
+                        "Réduire les temps d’arrêt machine et faciliter les interventions futures."
+                    ]
+                },
+                domotique: {
+                    title: "Maison Intelligente (ESP32) avec Surveillance IoT",
+                    period: "Projet Personnel / Universitaire",
+                    context: "Développement d’un système complet de maison intelligente pour le contrôle et la surveillance à distance des paramètres environnementaux et de sécurité.",
+                    description: "Ce projet implique la programmation d’un microcontrôleur ESP32 (via Arduino IDE) pour gérer divers capteurs de sécurité et environnementaux (RFID pour l’accès, flamme, température, pluie, ultrason pour la détection de mouvement). Les données sont envoyées à une plateforme IoT (par exemple, Firebase ou ThingSpeak) permettant à l’utilisateur de surveiller l’état de la maison et d’interagir avec les actionneurs (lumières, irrigation) via une interface web ou mobile. La communication utilise le Wi‑Fi intégré de l’ESP32.",
+                    technologies: ["ESP32", "Arduino IDE", "Python", "IoT", "Capteurs", "Réseaux Wi‑Fi"],
+                    images: [
+                        { type: 'image', src: "https://i.imgur.com/h9CnKLH.png", caption: "Schéma de câblage du système sur Proteus/Fritzing (Placeholder)." },
+                        { type: 'image', src: "https://i.imgur.com/ZSCdJjA.png", caption: "prototype du système domotique" }
+                    ],
+                    objectives: [
+                        "Concevoir et mettre en œuvre une solution de sécurité domotique low‑cost.",
+                        "Maîtriser la communication sans fil et l’intégration des données dans un cloud IoT.",
+                        "Sécuriser l’accès (RFID) et alerter en cas de danger (incendie).",
+                        "Automatiser l’irrigation selon les conditions climatiques (capteur de pluie)."
+                    ]
+                },
+                boiteVitesse: {
+                    le: "Vehicle Electrical System Simulation using MATLAB/Simulink",
+    period: "Academic Project – Simulink Electrical Architecture",
+    context: "Simulation of a thermal vehicle’s electrical system using Simulink with full modeling of the energy conversion chain, from IC engine to battery and electrical loads.",
+    description: "This project models the electrical architecture of a combustion-engine vehicle using MATLAB/Simulink. The simulation includes the IC Engine generating mechanical speed, the alternator creating three-phase AC, the diode bridge converting it to DC, and the battery distributing power to various electrical loads. Sensors monitor voltage and current, while a lamp indicates faults in the charging system. The development follows the V-cycle: defining requirements, designing subsystem architecture, implementing the Simulink model, integrating components, calibrating thresholds (14.5V/13.5V alternator regulation), and validating system behavior under varying engine speeds.",
+    technologies: ["MATLAB", "Simulink / Simscape Electrical", "V-cycle", "Battery System", "Sensors"],
+                   images: [
+        { type: 'image', src: "https://imgur.com/23SXn1R.png", caption: "Simulink schematic of vehicle electrical system" }
+    ],
+                    objectives: [
+        "Simulate mechanical → electrical energy conversion.",
+        "Generate AC via alternator and convert to DC via rectifier.",
+        "Charge a 12V battery and supply vehicle loads.",
+        "Regulate alternator excitation with Field Control.",
+        "Monitor system behavior using current & voltage sensors.",
+        "Detect charging faults via indicator lamp."
+    ]
+                },
+                laveLinge: {
+                    title: "Automatisation et Programmation d’un Cycle de Machine à Laver",
+                    period: "Projet d’Automatisme Industriel (STEP 7)",
+                    context: "Programmation d’un automate programmable industriel (API) pour simuler et contrôler le cycle complet d’un équipement de production (dans ce cas, une machine à laver).",
+                    description: "J’ai utilisé le logiciel STEP 7 (Siemens) pour implémenter la logique de contrôle en langage Ladder Diagram (LD). Le programme gère les séquences complexes (lavage, rinçage, essorage) en intégrant les temporisateurs, les compteurs, les capteurs de niveau, de température et les actionneurs (vannes, moteur). La simulation a été effectuée dans STEP 7/PLCSIM pour valider le fonctionnement sans défaut du cycle complet, en assurant la sécurité des séquences.",
+                    technologies: ["STEP 7", "Automate Siemens (PLC)", "Ladder Diagram (LD)", "Automatisation", "Logique de commande", "Fluidsim (pour la partie pneumatique/hydraulique)"],
+                    images: [
+                        { type: 'image', src: "https://img.freepik.com/premium-photo/futuristic-industrial-laundry-setup-digital-washing-machine-high-tech-blue-illuminated-space_937679-66349.jpg", caption: " " }
+                        
+                    ],
+                    objectives: [
+                        "Maîtriser la programmation Ladder Diagram (LD) sur automate Siemens.",
+                        "Concevoir une séquence de contrôle fiable et sécurisée.",
+                        "Gérer les entrées/sorties numériques et analogiques du système.",
+                        "Valider le comportement du système via la simulation logicielle (PLCSIM)."
+                    ]
+                }
+            };
+
+            const modal = document.getElementById("project-modal");
+            const closeBtn = document.querySelector(".close-btn");
+            const modalDetails = document.getElementById("modal-details");
+
+            window.openProjectModal = function(projectId) {
+                const data = projectsData[projectId];
+                if (!data) return;
+
+                const objectivesList = data.objectives.map(obj =>
+                    `<li class="flex items-start"><svg class="flex-shrink-0 w-5 h-5 mr-2 text-indigo-600 mt-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100‑16 8 8 0 000 16zm3.707‑9.293a1 1 0 00‑1.414‑1.414L9 10.586 7.707 9.293a1 1 0 00‑1.414 1.414l2 2a1 1 0 001.414 0l4‑4z" clip-rule="evenodd"></path></svg>${obj}</li>`
+                ).join('');
+
+                const techTags = data.technologies.map(tech =>
+                    `<span class="bg-indigo-100 text-indigo-700 text-sm font-medium py-1 px-3 rounded-full">${tech}</span>`
+                ).join('');
+
+                let mediaHtml = '';
+                if (data.images && data.images.length) {
+                    mediaHtml = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">`;
+                    data.images.forEach((mediaObj, index) => {
+                        const finalSrc = (mediaObj.type === 'image' && mediaObj.src.includes('imgur.com') && !mediaObj.src.match(/\.(png|jpg|jpeg|gif)$/i))
+                            ? mediaObj.src + '.png'
+                            : mediaObj.src;
+
+                        let mediaElement = '';
+                        let itemClass = 'md:col-span-1';
+
+                        if (mediaObj.type === 'video') {
+                            itemClass = 'md:col-span-2';
+                            mediaElement = `
+                                <div class="w-full aspect-video">
+                                    <video controls src="${finalSrc}" title="${mediaObj.caption || 'Vidéo de démonstration'}" class="rounded-lg shadow-md w-full h-full" style="object-fit: contain;">
+                                        Votre navigateur ne supporte pas la balise vidéo.
+                                    </video>
+                                </div>`;
+                        } else {
+                            mediaElement = `<img src="${finalSrc}" alt="${mediaObj.caption || `Image ${index+1} du projet ${data.title}`}" class="rounded-lg shadow-md w-full object-cover" onerror="this.src='https://placehold.co/400x300/4f46e5/ffffff?text=Image+${index+1}+Non+Disponible'; this.onerror=null;">`;
+                        }
+
+                        mediaHtml += `
+                            <div class="${itemClass} space-y-2 flex flex-col items-center p-2 border border-gray-100 rounded-lg">
+                                ${mediaElement}
+                                <p class="text-sm text-center text-gray-600 font-medium">${mediaObj.caption}</p>
+                            </div>`;
+                    });
+                    mediaHtml += `</div>`;
+                }
+
+                modalDetails.innerHTML = `
+                    <h2 id="modal-title" class="text-3xl font-bold text-gray-900">${data.title}</h2>
+                    <p class="text-indigo-600 font-medium">${data.period}</p>
+                    ${mediaHtml}
+                    <h3 class="text-xl font-semibold mt-4 text-gray-800">Contexte</h3>
+                    <p class="text-gray-700">${data.context}</p>
+                    <h3 class="text-xl font-semibold mt-4 text-gray-800">Description Détaillée</h3>
+                    <div class="text-gray-700 space-y-3">${data.description}</div>
+                    <h3 class="text-xl font-semibold mt-4 text-gray-800">Objectifs et Résultats Clés</h3>
+                    <ul class="space-y-3 text-gray-700 list-none pl-0">${objectivesList}</ul>
+                    <h3 class="text-xl font-semibold mt-4 text-gray-800">Technologies Utilisées</h3>
+                    <div class="flex flex-wrap gap-2">${techTags}</div>
+                `;
+
+                modal.style.display = "flex";
+                document.body.style.overflow = 'hidden';
+            };
+
+            closeBtn.onclick = function() {
+                modal.classList.add('fade-out');
+                setTimeout(() => {
+                    modal.style.display = "none";
+                    modal.classList.remove('fade-out');
+                    document.body.style.overflow = 'auto';
+                }, 300);
+            };
+
+            window.onclick = function(event) {
+                if (event.target === modal) {
+                    modal.classList.add('fade-out');
+                    setTimeout(() => {
+                        modal.style.display = "none";
+                        modal.classList.remove('fade-out');
+                        document.body.style.overflow = 'auto';
+                    }, 300);
+                }
+            };
+        });
+    </script>
+
+</body>
+</html>
